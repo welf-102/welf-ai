@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welf AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#09070f;color:white;
+font-family:Arial,sans-serif;
+}
+header{
+padding:20px;border-bottom:1px solid #39234d;
+display:flex;align-items:center;gap:12px;
+}
+.logo{
+width:45px;height:45px;border-radius:14px;
+background:linear-gradient(135deg,#c084fc,#6d28d9);
+display:grid;place-items:center;font-size:25px;
+font-weight:bold;
+}
+header h2{margin:0}
+header small{color:#c084fc}
+main{max-width:700px;margin:auto;padding:20px 20px 110px}
+.welcome{text-align:center;margin-top:65px}
+.welcome h1{
+font-size:35px;color:#c084fc;
+}
+.welcome p{color:#aaa}
+#messages{
+display:flex;flex-direction:column;
+gap:14px;margin-top:35px;
+}
+.message{
+padding:14px 17px;border-radius:17px;
+max-width:88%;line-height:1.5;
+overflow-wrap:anywhere;
+}
+.user{background:#6426a0;align-self:flex-end}
+.bot{
+background:#21172d;border:1px solid #59317c;
+align-self:flex-start;
+}
+footer{
+position:fixed;bottom:0;width:100%;
+padding:15px;background:#100b18;
+border-top:1px solid #382448;
+}
+form{max-width:700px;margin:auto;display:flex;gap:9px}
+input{
+flex:1;min-width:0;padding:15px;
+border-radius:14px;background:#21172d;
+border:1px solid #7541a0;color:white;
+}
+button{
+background:#913be0;border:0;border-radius:14px;
+padding:0 19px;color:white;font-size:20px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">W</div>
+<div>
+<h2>Welf</h2>
+<small>Personal AI Assistant</small>
+</div>
+</header>
+<main>
+<div class="welcome" id="welcome">
+<h1>Merhaba, ben Welf.</h1>
+<p>Yeni fikirler, sorular ve keşifler için buradayım.</p>
+<p>💜 Birlikte neler keşfedeceğiz?</p>
+</div>
+<div id="messages"></div>
+</main>
+<footer>
+<form id="chat">
+<input id="question" placeholder="Welf'e bir şey sor..." autocomplete="off">
+<button type="submit">➤</button>
+</form>
+</footer>
+<script>
+const form=document.getElementById("chat");
+const input=document.getElementById("question");
+const messages=document.getElementById("messages");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const value=input.value.trim();
+if(!value)return;
+document.getElementById("welcome").style.display="none";
+const user=document.createElement("div");
+user.className="message user";
+user.textContent=value;
+messages.appendChild(user);
+const bot=document.createElement("div");
+bot.className="message bot";
+bot.textContent="Ben Welf! Sohbet ekranım hazır. Yapay zekâ motorum henüz bağlanmadı. 💜";
+messages.appendChild(bot);
+input.value="";
+window.scrollTo(0,document.body.scrollHeight);
+});
+</script>
+</body>
+</html>
